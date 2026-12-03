@@ -55,6 +55,7 @@ export default function Navbar() {
  { name: t('services'), url: "/services", icon: ChevronDown, hasMegaMenu: true },
  { name: t('guidance'), url: "/rehberlik", icon: Users },
  { name: t('references'), url: "/references", icon: Award },
+ { name: t('blog'), url: "/blog", icon: FileText },
  { name: t('contact'), url: "/contact", icon: BookOpen },
  // eslint-disable-next-line react-hooks/exhaustive-deps
  ], [t])

@@ -62,6 +62,9 @@ export default function ContactPage() {
    <p className="text-foreground/40 font-light leading-relaxed">
     Ferahevler, Aydın Sokak No:13, 34457 Sarıyer/İstanbul
    </p>
+   <a href="https://www.google.com/maps/dir/?api=1&destination=41.1310732%2C29.0420073" target="_blank" rel="noopener noreferrer" className="inline-block mt-2 text-sm font-semibold text-[#E21F26] hover:underline">
+    Google Haritalar&apos;da yol tarifi al →
+   </a>
    </div>
    </div>
 

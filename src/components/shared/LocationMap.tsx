@@ -2,12 +2,14 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Navigation } from 'lucide-react';
+import { SITE } from '@/config/site';
 
 export default function LocationMap() {
  return (
  <section className="w-full h-[450px] relative overflow-hidden group bg-background">
  <iframe
-  src="https://maps.google.com/maps?q=Ferahevler%2C+Ayd%C4%B1n+Sokak+No%3A13%2C+34457+Sar%C4%B1yer%2F%C4%B0stanbul&t=&z=16&ie=UTF8&iwloc=&output=embed"
+  src="https://maps.google.com/maps?q=TARABYA+F%C4%B0NAL+%C3%96ZEL+%C3%96%C4%9ERET%C4%B0M+KURSU%2C+Ferahevler%2C+Ayd%C4%B1n+Sokak+No%3A13%2C+Sar%C4%B1yer&t=&z=16&ie=UTF8&iwloc=&output=embed"
   width="100%"
   height="100%"
   style={{ border: 0, filter: 'grayscale(1) contrast(1.2) invert(0.9)' }}
@@ -15,7 +17,7 @@ export default function LocationMap() {
   loading="lazy"
   referrerPolicy="no-referrer-when-downgrade"
   className="transition-all duration-1000 group-hover:grayscale-0 group-hover:invert-0 group-hover:contrast-100"
-  title="Tarabya Final Dershanesi"
+  title="Tarabya Final Özel Öğretim Kursu konumu – Google Haritalar"
  />
  
  {/* Sanatsal Geçiş Katmanları */}
@@ -34,6 +36,16 @@ export default function LocationMap() {
   <div className="text-slate-900 dark:text-white font-medium">Aydın Sokak No:13, Ferahevler</div>
   <div className="text-slate-500 dark:text-white/40 text-sm font-light">Sarıyer / İstanbul</div>
  </motion.div>
+
+ {/* Google Haritalar yönlendirmesi (mobilde de görünür) */}
+ <div className="absolute bottom-6 right-6 z-20 flex flex-col sm:flex-row gap-2">
+  <a href={SITE.mapsDirectionsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#E21F26] hover:bg-[#BE1821] text-white text-sm font-semibold shadow-lg transition-colors">
+  <Navigation className="w-4 h-4" /> Yol Tarifi Al
+  </a>
+  <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-background/95 border border-black/10 dark:border-white/15 text-slate-900 dark:text-white text-sm font-semibold shadow-lg">
+  Google Haritalar&apos;da Aç
+  </a>
+ </div>
  </section>
  );
 }

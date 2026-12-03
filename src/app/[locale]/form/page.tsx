@@ -288,6 +288,12 @@ export default function FormPage() {
   />
   </div>
 
+  <p className="text-xs leading-relaxed text-slate-500 dark:text-white/40">
+  Formu göndererek paylaştığınız bilgilerin, başvurunuza dönüş yapılması amacıyla Tarabya Final Özel Öğretim Kursu tarafından işleneceğini kabul etmiş olursunuz. Ayrıntılı bilgi için{" "}
+  <a href="/tr/kvkk-aydinlatma-metni" target="_blank" className="text-[#E21F26] underline underline-offset-2">KVKK Aydınlatma Metni</a>{" "}ve{" "}
+  <a href="/tr/gizlilik-politikasi" target="_blank" className="text-[#E21F26] underline underline-offset-2">Gizlilik Politikası</a>&apos;nı inceleyebilirsiniz.
+  </p>
+
   {/* Submit Button */}
   <button
   type="submit"

@@ -8,6 +8,55 @@ import {locales} from '@/config/locales';
 import Image from 'next/image';
 import { Inter } from 'next/font/google';
 import '../globals.css';
+import JsonLd from '@/components/seo/JsonLd';
+import { SITE, ORG_ID } from '@/config/site';
+import { regions } from '@/content/regions';
+
+const orgJsonLd = {
+ '@context': 'https://schema.org',
+ '@graph': [
+  {
+  '@type': ['EducationalOrganization', 'LocalBusiness'],
+  '@id': ORG_ID,
+  name: SITE.brand,
+  legalName: SITE.legalName,
+  alternateName: [SITE.legalName, 'Tarabya Final', 'Final Dershanesi Tarabya', 'Tarabya Final Eğitim Kurumları'],
+  description: "Sarıyer Tarabya'da LGS ve YKS hazırlık kursu. 6-12. sınıf ve mezun programları, VIP sınıflar, deneme kulübü ve birebir rehberlik.",
+  url: SITE.origin,
+  telephone: SITE.phone,
+  email: SITE.email,
+  image: SITE.ogImage,
+  logo: SITE.logo,
+  priceRange: '₺₺',
+  address: {
+   '@type': 'PostalAddress',
+   streetAddress: SITE.address.street,
+   addressLocality: SITE.address.district,
+   addressRegion: SITE.address.city,
+   postalCode: SITE.address.postalCode,
+   addressCountry: SITE.address.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.latitude, longitude: SITE.geo.longitude },
+  hasMap: SITE.mapsUrl,
+  areaServed: regions.map((r) => ({ '@type': 'Place', name: `${r.name}, Sarıyer, İstanbul` })),
+  openingHoursSpecification: [
+   { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '21:00' },
+   { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:00', closes: '18:00' },
+  ],
+  parentOrganization: { '@type': 'EducationalOrganization', name: SITE.parentOrg.name, url: SITE.parentOrg.url },
+  sameAs: [SITE.instagram, SITE.mapsCidUrl, SITE.parentOrg.branchPage],
+  knowsAbout: ['LGS hazırlık', 'YKS hazırlık', 'TYT', 'AYT', 'Özel ders', 'Eğitim rehberliği'],
+  },
+  {
+  '@type': 'WebSite',
+  '@id': `${SITE.origin}/#website`,
+  url: SITE.origin,
+  name: SITE.brand,
+  inLanguage: 'tr-TR',
+  publisher: { '@id': ORG_ID },
+  },
+ ],
+};
 
 const inter = Inter({
  subsets: ['latin'],
@@ -36,6 +85,7 @@ export async function generateMetadata({
  description: t('description'),
  alternates: {
  canonical: `${origin}/${locale}`,
+ languages: { tr: `${origin}/tr`, 'x-default': `${origin}/tr` },
  },
  openGraph: {
  type: 'website',
@@ -78,55 +128,9 @@ export default async function LocaleLayout({
   <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
   <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
   <meta name="keywords" content="LGS hazırlık, YKS hazırlık, dershane Sarıyer, Tarabya dershane, ortaokul dershanesi, lise dershanesi, Final Dershanesi İstanbul, öğrenci etütleri, eğitim danışmanlığı, rehberlik hizmeti, sınav hazırlık, akademik başarı, özel ders, okul destekleme, İstanbul dershane" />
-  <meta name="googlebot" content="max-image-preview:large" />
-  <meta name="googlebot" content="max-snippet:-1" />
   <meta name="category" content="education" />
   <link rel="apple-touch-icon" href="/logos/final%20logo%20png.png" />
-  <script
-  type="application/ld+json"
-  dangerouslySetInnerHTML={{
-  __html: JSON.stringify({
-   "@context": "https://schema.org",
-   "@type": "EducationalOrganization",
-   "name": "Tarabya Final Dershanesi",
-   "alternateName": "Final Dershane Tarabya Sarıyer",
-   "description": "Sarıyer Tarabya'da LGS ve YKS hazırlık dersleri. 6-12. sınıf ve mezun programları.",
-   "url": "https://www.tarabyafinal.com",
-   "telephone": "+902122238283",
-   "email": "tarabyaozelogretimkursu@abdkurumlari.com",
-   "image": "https://www.tarabyafinal.com/okul/okul.jpeg",
-   "logo": "https://www.tarabyafinal.com/logos/final%20logo%20png.png",
-   "address": {
-   "@type": "PostalAddress",
-   "streetAddress": "Ferahevler, Aydın Sokak No:13",
-   "addressLocality": "Sarıyer",
-   "addressRegion": "İstanbul",
-   "postalCode": "34457",
-   "addressCountry": "TR"
-   },
-   "geo": {
-   "@type": "GeoCoordinates",
-   "latitude": 41.1728,
-   "longitude": 29.0568
-   },
-   "openingHoursSpecification": [
-   {
-   "@type": "OpeningHoursSpecification",
-   "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
-   "opens": "09:00",
-   "closes": "21:00"
-   },
-   {
-   "@type": "OpeningHoursSpecification",
-   "dayOfWeek": "Saturday",
-   "opens": "09:00",
-   "closes": "18:00"
-   }
-   ],
-   "sameAs": ["https://www.tarabyafinal.com"]
-  })
-  }}
-  />
+  <JsonLd data={orgJsonLd} />
  </head>
  <body className="bg-background text-foreground antialiased selection:bg-primary/30 min-h-screen relative font-sans" suppressHydrationWarning>
   <Providers locale={locale} messages={messages ?? {}}>

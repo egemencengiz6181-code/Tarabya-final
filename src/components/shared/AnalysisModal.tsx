@@ -228,6 +228,12 @@ export default function AnalysisModal() {
    </div>
 
    {step < totalSteps && <Steps current={step} total={totalSteps} />}
+   {step === 1 && (
+    <p className="text-[11px] leading-relaxed text-slate-500 dark:text-white/40 mb-4">
+    Paylaştığınız bilgiler talebinize dönüş yapılması amacıyla işlenir. Ayrıntılar:{" "}
+    <a href="/tr/kvkk-aydinlatma-metni" target="_blank" className="text-[#E21F26] underline underline-offset-2">KVKK Aydınlatma Metni</a>
+    </p>
+   )}
 
    {/* ── STEP 0: Path selection ─────────────────────── */}
    <AnimatePresence mode="wait">

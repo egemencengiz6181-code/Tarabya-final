@@ -18,14 +18,14 @@ export async function generateMetadata({
  canonical: path,
  languages: {
   tr: `${origin}/tr/about`,
-  en: `${origin}/en/about`,
+  'x-default': `${origin}/tr/about`,
  },
  },
  openGraph: {
  title: t('meta_title'),
  description: t('meta_description'),
  url: path,
- locale: locale === 'en' ? 'en_US' : 'tr_TR',
+ locale: 'tr_TR',
  images: [{ url: `${origin}/okul/okul.jpeg`, width: 1280, height: 720, alt: 'Tarabya Final Dershanesi' }],
  },
  twitter: {

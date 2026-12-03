@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
+import JsonLd from '@/components/seo/JsonLd';
+import { SITE, ORG_ID, breadcrumbJsonLd } from '@/config/site';
+import { regions } from '@/content/regions';
 
 // Valid service slugs that match messages keys
 const validSlugs = [
@@ -51,14 +54,14 @@ export async function generateMetadata({
  canonical: path,
  languages: {
   tr: `${origin}/tr/services/${slug}`,
-  en: `${origin}/en/services/${slug}`,
+  'x-default': `${origin}/tr/services/${slug}`,
  },
  },
  openGraph: {
  title,
  description,
  url: path,
- locale: locale === 'en' ? 'en_US' : 'tr_TR',
+ locale: 'tr_TR',
  images: [{ url: `${origin}/okul/okul.jpeg`, width: 1280, height: 720, alt: 'Tarabya Final Dershanesi' }],
  },
  twitter: {
@@ -70,6 +73,47 @@ export async function generateMetadata({
  };
 }
 
-export default function ServiceSlugLayout({ children }: { children: React.ReactNode }) {
- return <>{children}</>;
+export default async function ServiceSlugLayout({
+ children,
+ params,
+}: {
+ children: React.ReactNode;
+ params: Promise<{ locale: string; slug: string }>;
+}) {
+ const { locale, slug } = await params;
+ if (!isValidSlug(slug)) return <>{children}</>;
+ const t = await getTranslations({ locale, namespace: `Services.items.${slug}` });
+ const url = `${SITE.origin}/tr/services/${slug}`;
+ const name = t('title');
+ return (
+ <>
+  <JsonLd
+  data={[
+  {
+   '@context': 'https://schema.org',
+   '@type': 'Course',
+   '@id': `${url}#course`,
+   name: `${name} – ${SITE.brand}`,
+   description: t('meta_description'),
+   url,
+   inLanguage: 'tr-TR',
+   provider: { '@id': ORG_ID, '@type': 'EducationalOrganization', name: SITE.brand, sameAs: SITE.origin },
+   hasCourseInstance: {
+   '@type': 'CourseInstance',
+   courseMode: 'Onsite',
+   location: { '@type': 'Place', name: SITE.legalName, address: SITE.address.full },
+   },
+   offers: { '@type': 'Offer', category: 'Paid', availability: 'https://schema.org/InStock', url },
+   areaServed: regions.map((r) => r.name),
+  },
+  breadcrumbJsonLd([
+   { name: 'Ana Sayfa', path: '' },
+   { name: 'Programlar', path: '/services' },
+   { name, path: `/services/${slug}` },
+  ]),
+  ]}
+  />
+  {children}
+ </>
+ );
 }

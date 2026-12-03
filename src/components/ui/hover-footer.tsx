@@ -3,7 +3,9 @@
 import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import { Link } from "@/navigation";
-import { Instagram, Mail, MapPin, Phone, ExternalLink } from "lucide-react";
+import { Instagram, Mail, MapPin, Phone, ExternalLink, Navigation } from "lucide-react";
+import { SITE } from "@/config/site";
+import { regions } from "@/content/regions";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 
@@ -111,7 +113,15 @@ export default function HoverFooter() {
  { name: nt("about"), href: "/about" },
  { name: nt("services"), href: "/services" },
  { name: nt("references"), href: "/references" },
+ { name: nt("guidance"), href: "/rehberlik" },
+ { name: nt("blog"), href: "/blog" },
+ { name: "Hizmet Bölgeleri", href: "/bolgeler" },
  { name: nt("contact"), href: "/contact" },
+ ];
+
+ const legalLinks = [
+ { name: "KVKK Aydınlatma Metni", href: "/kvkk-aydinlatma-metni" },
+ { name: "Gizlilik ve Çerez Politikası", href: "/gizlilik-politikasi" },
  ];
 
  const socialLinks = [
@@ -127,7 +137,7 @@ export default function HoverFooter() {
 
  <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-8">
   {/* Top grid */}
-  <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pb-16 border-b border-black/5 dark:border-white/5">
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-16 border-b border-black/5 dark:border-white/5">
   {/* Brand */}
   <div className="space-y-6">
   <Link href="/" className="inline-block pointer-events-auto">
@@ -176,6 +186,20 @@ export default function HoverFooter() {
   </ul>
   </div>
 
+  {/* Bölgeler */}
+  <div className="space-y-6">
+  <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-white/25">Hizmet Bölgeleri</p>
+  <ul className="grid grid-cols-2 gap-x-4 gap-y-3">
+   {regions.map((r) => (
+   <li key={r.slug}>
+   <Link href={`/bolgeler/${r.slug}`} className="text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors pointer-events-auto">
+    {r.name} Dershane
+   </Link>
+   </li>
+   ))}
+  </ul>
+  </div>
+
   {/* Contact */}
   <div className="space-y-6">
   <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-white/25">{ft('contact')}</p>
@@ -192,9 +216,22 @@ export default function HoverFooter() {
    0212 223 82 83
    </a>
    </li>
-   <li className="flex items-start gap-3 text-sm text-slate-500 dark:text-white/40">
+   <li>
+   <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors pointer-events-auto">
    <MapPin className="w-4 h-4 text-[#E21F26] shrink-0 mt-0.5" />
    <span>{ft('address')}</span>
+   </a>
+   </li>
+   <li>
+   <a href={SITE.mapsDirectionsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#E21F26]/10 text-[#E21F26] hover:bg-[#E21F26]/20 transition-colors pointer-events-auto">
+   <Navigation className="w-3.5 h-3.5" /> Google Haritalar&apos;da Yol Tarifi
+   </a>
+   </li>
+   <li>
+   <a href={SITE.parentOrg.branchPage} target="_blank" rel="noopener" className="flex items-center gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors pointer-events-auto">
+   <ExternalLink className="w-4 h-4 text-[#E21F26] shrink-0" />
+   {SITE.parentOrg.name} – Tarabya Final
+   </a>
    </li>
   </ul>
   </div>
@@ -207,12 +244,17 @@ export default function HoverFooter() {
 
   {/* Bottom bar */}
   <div className="pt-6 border-t border-black/5 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-  <p className="text-xs text-slate-400 dark:text-white/20">
-  © {new Date().getFullYear()} Tarabya Final Dershanesi. {ft('rights_suffix')}
-  </p>
-  <p className="text-xs text-slate-400 dark:text-white/20">
-  {ft('tagline')}
-  </p>
+  <div className="text-xs text-slate-400 dark:text-white/30 text-center sm:text-left space-y-1">
+  <p>© {new Date().getFullYear()} {SITE.legalName}. {ft('rights_suffix')}</p>
+  <p>{SITE.brand} · {SITE.parentOrg.name} kuruluşudur.</p>
+  </div>
+  <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs">
+  {legalLinks.map((l) => (
+   <li key={l.href}>
+   <Link href={l.href} className="text-slate-500 dark:text-white/40 hover:text-[#E21F26] underline-offset-2 hover:underline pointer-events-auto">{l.name}</Link>
+   </li>
+  ))}
+  </ul>
   </div>
  </div>
  </footer>

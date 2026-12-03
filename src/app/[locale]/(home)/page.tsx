@@ -23,13 +23,13 @@ export async function generateMetadata({
  description: t('description'),
  alternates: {
  canonical: `${origin}/${locale}`,
- languages: { tr: `${origin}/tr`, en: `${origin}/en` },
+ languages: { tr: `${origin}/tr`, 'x-default': `${origin}/tr` },
  },
  openGraph: {
  title: t('title'),
  description: t('description'),
  url: `${origin}/${locale}`,
- locale: locale === 'en' ? 'en_US' : 'tr_TR',
+ locale: 'tr_TR',
  },
  twitter: {
  title: t('title'),

@@ -12,7 +12,8 @@ export async function generateMetadata({
  const path = `${origin}/${locale}/works/${slug}`;
 
  const rawWork = getWorkBySlug(slug);
- if (!rawWork) return { alternates: { canonical: path } };
+ // Eski şablondan kalan, kurumla ilgisiz sayfalar: indekslenmez.
+ if (!rawWork) return { robots: { index: false, follow: true } };
 
  const work = getLocalizedWork(rawWork, locale);
  const t = await getTranslations({ locale, namespace: 'Works' });
@@ -23,11 +24,12 @@ export async function generateMetadata({
  return {
  title,
  description,
+ robots: { index: false, follow: true },
  alternates: {
  canonical: path,
  languages: {
   tr: `${origin}/tr/works/${slug}`,
-  en: `${origin}/en/works/${slug}`,
+  'x-default': `${origin}/tr/works/${slug}`,
  },
  },
  openGraph: {
@@ -35,7 +37,7 @@ export async function generateMetadata({
  description,
  url: path,
  type: 'website',
- locale: locale === 'en' ? 'en_US' : 'tr_TR',
+ locale: 'tr_TR',
  ...(work.coverImage && {
   images: [
   {
