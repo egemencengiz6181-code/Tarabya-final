@@ -4,6 +4,7 @@ import { useState, FormEvent } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, Send, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { trackLead } from "@/lib/lead-tracking";
 
 export default function FormPage() {
  const router = useRouter();
@@ -66,6 +67,7 @@ export default function FormPage() {
  });
 
  if (res.ok) {
+  await trackLead({ phone: formData.phone, email: formData.email });
   setSuccess(true);
   setTimeout(() => {
   router.push("/tr");

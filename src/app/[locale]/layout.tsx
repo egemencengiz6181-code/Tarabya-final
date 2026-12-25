@@ -58,6 +58,11 @@ const orgJsonLd = {
  ],
 };
 
+const GTM_ID = 'GTM-KSCWDFL3';
+const GTM_INIT = `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`;
+
 const inter = Inter({
  subsets: ['latin'],
  display: 'swap',
@@ -123,6 +128,9 @@ export default async function LocaleLayout({
  return (
  <html lang={locale} className={inter.variable} suppressHydrationWarning>
  <head>
+  {/* Google Tag Manager */}
+  <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+  <script dangerouslySetInnerHTML={{ __html: GTM_INIT }} />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

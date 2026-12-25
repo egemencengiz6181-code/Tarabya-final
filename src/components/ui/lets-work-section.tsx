@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { MessageCircle, Mail, Send, Loader2, CheckCircle2, ChevronDown } from 'lucide-react';
+import { trackLead } from '@/lib/lead-tracking';
 
 export default function LetsWorkSection() {
  const t = useTranslations('LetsWork');
@@ -21,11 +22,12 @@ export default function LetsWorkSection() {
  if (!form.name || !form.email) return;
  setLoading(true);
  try {
- await fetch('/api/contact', {
+ const res = await fetch('/api/contact', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ type: 'contact', ...form }),
  });
+ if (res.ok) await trackLead({ phone: form.phone, email: form.email });
  setSent(true);
  } catch (err) {
  console.error(err);
